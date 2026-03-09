@@ -22,11 +22,26 @@ class MyComfyNode:
 @classmethod
 def INPUT_TYPES(cls):
     return {"required": {
-        # entry components go here,
+        # required entry components go here,
     }}
 ```
 
-If the node does not require any inputs:
+#### Optional Inputs
+
+```py
+@classmethod
+def INPUT_TYPES(cls):
+    return {
+        "required": {
+            # required entry components go here,
+        },
+        "optional": {
+            # optional entries go here,
+        }
+    }
+```
+
+#### No Inputs
 
 ```py
 @classmethod
@@ -68,9 +83,56 @@ Create a boolean switch entry.
 "boolval": ("BOOLEAN", {"default": False, "tooltip": "a boolean toggle"})
 ```
 
+### CLIP
+
+Clip Input
+
+```py
+"clip": ("CLIP", {"clip_name": "clip_name", "type":"stable_diffusion"})
+```
+
+### MODEL
+
+Model Input
+
+### VAE
+
+VAE Input
+
+### CONDITIONING
+
+Conditioning Input
+
+### IMAGE
+
+Image Input
+
+### MASK
+
+Mask Input
+
+## Drop Down Menu
+
+```py
+"dropdown": (["opt_1", "opt_2", "opt_3"], "default": "opt_2")
+```
+
+## Class Methods
+
+```py
+@classmethod
+def INPUT_TYPES(cls):
+    res = s.do_something(cls)
+
+@classmethod
+def do_something(cls):
+    #do work
+    return res
+```
+
 ## Output (RETURN) Map
 
-Use the same constants as inputs.
+Uses the same constants as inputs.
 
 ```py
 RETURN_TYPES = ("STRING", "STRING", "FLOAT",) #output type
