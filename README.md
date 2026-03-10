@@ -111,6 +111,18 @@ Image Input
 
 Mask Input
 
+### LATENT
+
+Latent Input
+
+### CLIP_VISION
+
+Clip Vision Input
+
+### CLIP_VISION_OUTPUT
+
+Clip Vision Output 
+
 ## Drop Down Menu
 
 ```py
